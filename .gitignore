@@ -1,0 +1,19 @@
+# Simulation & Waveform artifacts
+*.vcd
+*.fst
+*.ghw
+*.log
+*.wlf
+*.jou
+*.pb
+
+# Verilator & Icarus Verilog build outputs
+obj_dir/
+sim_build/
+*.vvp
+
+# Python & cocotb cache
+__pycache__/
+*.pyc
+.pytest_cache/
+results.xml
