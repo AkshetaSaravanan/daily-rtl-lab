@@ -5,4 +5,4 @@ A daily hands-on repository documenting SystemVerilog RTL design, `cocotb` Pytho
 ## Progress Log
 | Day | Module | Description | Verification |
 | :--- | :--- | :--- | :--- |
-| Day 01 | `day01_edge_detector` | Synchronous rising-edge detector | Pending (Day 02) |
+| Day 01 | day01_edge_detector | Synchronous rising-edge detector | Verified (Day 02) |
