@@ -16,9 +16,12 @@ jobs:
       - name: Install Verilator
         run: sudo apt-get update && sudo apt-get install -y verilator
 
-      - name: Lint and Simulate Day 01 Edge Detector
+      - name: Strict RTL Lint Check
+        run: verilator --lint-only -Wall day01_edge_detector/edge_detector.sv
+
+      - name: Compile and Run Day 01 Simulation
         run: |
-          verilator --binary --assert -Wall -Wno-DECLFILENAME \
+          verilator --binary --timing --assert -Wno-fatal \
             day01_edge_detector/edge_detector.sv \
             day01_edge_detector/edge_detector_tb.sv \
             --top-module edge_detector_tb
