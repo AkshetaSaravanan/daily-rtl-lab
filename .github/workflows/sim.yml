@@ -13,10 +13,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Icarus Verilog
-        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Install Verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator
 
-      - name: Compile and Run Day 01 Edge Detector TB
+      - name: Lint and Simulate Day 01 Edge Detector
         run: |
-          iverilog -g2012 -o sim.vvp day01_edge_detector/edge_detector.sv day01_edge_detector/edge_detector_tb.sv
-          vvp sim.vvp
+          verilator --binary --assert -Wall -Wno-DECLFILENAME \
+            day01_edge_detector/edge_detector.sv \
+            day01_edge_detector/edge_detector_tb.sv \
+            --top-module edge_detector_tb
+          ./obj_dir/Vedge_detector_tb
