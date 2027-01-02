@@ -40,11 +40,10 @@ module edge_detector_tb;
         rst_n  = 1;
         @(posedge clk);
 
-        // 2. Multi-cycle HIGH input (should trigger only ONE pulse)
+       // 2. Multi-cycle HIGH input (should trigger only ONE pulse)
         #1 sig_in = 1;
-        @(posedge clk); // Pulse happens here
         #1 assert (rising_edge === 1'b1) else $error("FAIL: Missed rising edge!");
-        @(posedge clk); // Next cycle: sig_in still 1, output must drop to 0
+        @(posedge clk); // Clock edge samples the rising edge; sig_d now becomes 1
         #1 assert (rising_edge === 1'b0) else $error("FAIL: Output did not return to 0!");
 
         // 3. Falling edge check (1 -> 0 should NOT trigger)
